@@ -1,0 +1,791 @@
+{
+  "definitions": {
+    "actuals_USD": {
+      "kind": "entity",
+      "@ObjectModel.supportedCapabilities": [
+        {
+          "#": "DATA_STRUCTURE"
+        }
+      ],
+      "elements": {
+        "COMPANY_CODE": {
+          "@EndUserText.label": "COMPANY_CODE",
+          "type": "cds.Integer64"
+        },
+        "FISCAL_PERIOD": {
+          "@EndUserText.label": "FISCAL_PERIOD",
+          "type": "cds.String",
+          "length": 15
+        },
+        "ACCOUNT": {
+          "@EndUserText.label": "ACCOUNT",
+          "type": "cds.Integer64"
+        },
+        "LOCAL_AMOUNT": {
+          "@EndUserText.label": "LOCAL_AMOUNT",
+          "precision": 38,
+          "scale": 19,
+          "type": "cds.Decimal"
+        },
+        "CURRENCY": {
+          "@EndUserText.label": "CURRENCY",
+          "type": "cds.String",
+          "length": 5000
+        },
+        "TARGET_CURRENCY": {
+          "@EndUserText.label": "TARGET_CURRENCY",
+          "type": "cds.String",
+          "length": 5000
+        },
+        "RATE": {
+          "@EndUserText.label": "RATE",
+          "precision": 38,
+          "scale": 19,
+          "type": "cds.Decimal"
+        },
+        "VALID_FROM": {
+          "@EndUserText.label": "VALID_FROM",
+          "type": "cds.Date"
+        },
+        "Amount_USD": {
+          "@EndUserText.label": "Amount_USD",
+          "precision": 38,
+          "scale": 19,
+          "type": "cds.Decimal"
+        }
+      },
+      "@EndUserText.label": "actuals USD",
+      "@ObjectModel.modelingPattern": {
+        "#": "DATA_STRUCTURE"
+      },
+      "_meta": {
+        "dependencies": {
+          "folderAssignment": null
+        }
+      }
+    },
+    "fx_rates001": {
+      "kind": "entity",
+      "@ObjectModel.modelingPattern": {
+        "#": "DATA_STRUCTURE"
+      },
+      "@ObjectModel.supportedCapabilities": [
+        {
+          "#": "DATA_STRUCTURE"
+        }
+      ],
+      "@DataWarehouse.dataSource.schema": "GE221756#WRG_31TRU5P3PNLEEPD2",
+      "@DataWarehouse.dataSource.entity": "sap.dataset.conf_48bc2b9b-05b3-4576-9ebe-0d743fb8fd46_view",
+      "@EndUserText.label": "fx_rates",
+      "elements": {
+        "CURRENCY": {
+          "type": "cds.String",
+          "length": 5000,
+          "@EndUserText.label": "CURRENCY"
+        },
+        "TARGET_CURRENCY": {
+          "type": "cds.String",
+          "length": 5000,
+          "@EndUserText.label": "TARGET_CURRENCY"
+        },
+        "RATE": {
+          "type": "cds.Decimal",
+          "precision": 38,
+          "scale": 19,
+          "@EndUserText.label": "RATE"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@EndUserText.label": "VALID_FROM"
+        }
+      },
+      "_meta": {
+        "dependencies": {
+          "folderAssignment": null
+        }
+      }
+    },
+    "actuals001": {
+      "kind": "entity",
+      "@ObjectModel.supportedCapabilities": [
+        {
+          "#": "DATA_STRUCTURE"
+        }
+      ],
+      "elements": {
+        "COMPANY_CODE": {
+          "@EndUserText.label": "COMPANY_CODE",
+          "type": "cds.Integer64"
+        },
+        "FISCAL_PERIOD": {
+          "@EndUserText.label": "FISCAL_PERIOD",
+          "type": "cds.String",
+          "length": 15
+        },
+        "ACCOUNT": {
+          "@EndUserText.label": "ACCOUNT",
+          "type": "cds.Integer64"
+        },
+        "LOCAL_AMOUNT": {
+          "@EndUserText.label": "LOCAL_AMOUNT",
+          "precision": 38,
+          "scale": 19,
+          "type": "cds.Decimal"
+        },
+        "CURRENCY": {
+          "@EndUserText.label": "CURRENCY",
+          "type": "cds.String",
+          "length": 5000
+        }
+      },
+      "@EndUserText.label": "actuals",
+      "@ObjectModel.modelingPattern": {
+        "#": "DATA_STRUCTURE"
+      },
+      "@DataWarehouse.dataSource.schema": "GE221756#WRG_31TRU5P3PNLEEPD2",
+      "@DataWarehouse.dataSource.entity": "sap.dataset.conf_69dc92c3-a155-4cf3-ba72-f9e0f19ad20e_view",
+      "_meta": {
+        "dependencies": {
+          "folderAssignment": null
+        }
+      }
+    }
+  },
+  "version": {
+    "csn": "1.0"
+  },
+  "meta": {
+    "creator": "CDS Compiler v1.19.2"
+  },
+  "dataflows": {
+    "Data_Transfrom_ActualsUSD": {
+      "kind": "sap.dis.dataflow",
+      "@EndUserText.label": "Data Transfrom ActualsUSD",
+      "contents": {
+        "properties": {},
+        "attributes": {
+          "PYTHON_VERSION": "3.11"
+        },
+        "metadata": {
+          "dwc-isPrimaryKeysProcessed": true,
+          "dwc-restartOnFail": false
+        },
+        "parameters": {},
+        "parameterMapping": {},
+        "description": "Data_Transfrom_ActualsUSD",
+        "processes": {
+          "source1": {
+            "component": "com.sap.database.table.consumer",
+            "metadata": {
+              "label": "actuals001",
+              "x": 12,
+              "y": 12,
+              "height": 60,
+              "width": 120,
+              "config": {
+                "service": "HANA",
+                "hanaConnection": {
+                  "configurationType": "Configuration Manager",
+                  "connectionID": "$DWC"
+                },
+                "qualifiedName": "actuals001",
+                "dwcEntity": "actuals001",
+                "remoteObjectType": "TABLE",
+                "fetchSize": 1000,
+                "forceFetchSize": false,
+                "failOnStringTruncation": true
+              },
+              "outports": [
+                {
+                  "name": "outTable",
+                  "type": "table",
+                  "vtype-ID": "$INLINE.source1_outTable"
+                }
+              ]
+            }
+          },
+          "source2": {
+            "component": "com.sap.database.table.consumer",
+            "metadata": {
+              "label": "fx_rates001",
+              "x": 12,
+              "y": 112,
+              "height": 60,
+              "width": 120,
+              "config": {
+                "service": "HANA",
+                "hanaConnection": {
+                  "configurationType": "Configuration Manager",
+                  "connectionID": "$DWC"
+                },
+                "qualifiedName": "fx_rates001",
+                "dwcEntity": "fx_rates001",
+                "remoteObjectType": "TABLE",
+                "fetchSize": 1000,
+                "forceFetchSize": false,
+                "failOnStringTruncation": true
+              },
+              "outports": [
+                {
+                  "name": "outTable",
+                  "type": "table",
+                  "vtype-ID": "$INLINE.source2_outTable"
+                }
+              ]
+            }
+          },
+          "join1": {
+            "component": "com.sap.dataflow.join",
+            "metadata": {
+              "label": "Join 1",
+              "x": 197.99999904632568,
+              "y": 62,
+              "height": 60,
+              "width": 120,
+              "config": {
+                "tableMappings": [
+                  {
+                    "source": "inTable1",
+                    "attributeMappings": [
+                      {
+                        "source": "COMPANY_CODE",
+                        "target": "COMPANY_CODE"
+                      },
+                      {
+                        "source": "FISCAL_PERIOD",
+                        "target": "FISCAL_PERIOD"
+                      },
+                      {
+                        "source": "ACCOUNT",
+                        "target": "ACCOUNT"
+                      },
+                      {
+                        "source": "LOCAL_AMOUNT",
+                        "target": "LOCAL_AMOUNT"
+                      },
+                      {
+                        "source": "CURRENCY",
+                        "target": "CURRENCY"
+                      }
+                    ]
+                  },
+                  {
+                    "source": "inTable2",
+                    "attributeMappings": [
+                      {
+                        "source": "TARGET_CURRENCY",
+                        "target": "TARGET_CURRENCY"
+                      },
+                      {
+                        "source": "RATE",
+                        "target": "RATE"
+                      },
+                      {
+                        "source": "VALID_FROM",
+                        "target": "VALID_FROM"
+                      }
+                    ]
+                  }
+                ],
+                "joinDefinitions": [
+                  {
+                    "left": "inTable1",
+                    "right": "inTable2",
+                    "type": "LEFT_OUTER",
+                    "joinOptions": {
+                      "leftCache": "Automatic",
+                      "rightCache": "Automatic",
+                      "leftRank": 0,
+                      "rightRank": 0
+                    },
+                    "condition": "\"inTable1\".\"CURRENCY\" = \"inTable2\".\"CURRENCY\"",
+                    "joinOptimizationType": "Automatic"
+                  }
+                ]
+              },
+              "inports": [
+                {
+                  "name": "inTable1",
+                  "type": "table",
+                  "vtype-ID": "$INLINE.source1_outTable"
+                },
+                {
+                  "name": "inTable2",
+                  "type": "table",
+                  "vtype-ID": "$INLINE.source2_outTable"
+                }
+              ],
+              "outports": [
+                {
+                  "name": "outTable",
+                  "type": "table",
+                  "vtype-ID": "$INLINE.join1_outTable"
+                }
+              ]
+            }
+          },
+          "producer1": {
+            "component": "com.sap.database.table.producer",
+            "metadata": {
+              "label": "actuals_USD",
+              "x": 537.9999990463257,
+              "y": 62,
+              "height": 60,
+              "width": 120,
+              "config": {
+                "dwcEntity": "actuals_USD",
+                "hanaConnection": {
+                  "configurationType": "Configuration Manager",
+                  "connectionID": "$DWC"
+                },
+                "mode": "append",
+                "qualifiedName": "actuals_USD",
+                "remoteObjectType": "TABLE",
+                "service": "HANA",
+                "forceBatchSize": false,
+                "batchSize": 1000,
+                "attributeMappings": [
+                  {
+                    "expression": "\"COMPANY_CODE\"",
+                    "target": "COMPANY_CODE"
+                  },
+                  {
+                    "expression": "\"FISCAL_PERIOD\"",
+                    "target": "FISCAL_PERIOD"
+                  },
+                  {
+                    "expression": "\"ACCOUNT\"",
+                    "target": "ACCOUNT"
+                  },
+                  {
+                    "expression": "\"LOCAL_AMOUNT\"",
+                    "target": "LOCAL_AMOUNT"
+                  },
+                  {
+                    "expression": "\"CURRENCY\"",
+                    "target": "CURRENCY"
+                  },
+                  {
+                    "expression": "\"TARGET_CURRENCY\"",
+                    "target": "TARGET_CURRENCY"
+                  },
+                  {
+                    "expression": "\"RATE\"",
+                    "target": "RATE"
+                  },
+                  {
+                    "expression": "\"VALID_FROM\"",
+                    "target": "VALID_FROM"
+                  },
+                  {
+                    "expression": "\"Amount_USD\"",
+                    "target": "Amount_USD"
+                  }
+                ],
+                "hanaAdaptedDataset": {
+                  "schema": {
+                    "genericType": "TABLE",
+                    "tableBasedRepresentation": {
+                      "attributes": [
+                        {
+                          "name": "COMPANY_CODE",
+                          "templateType": "int64"
+                        },
+                        {
+                          "name": "FISCAL_PERIOD",
+                          "templateType": "string",
+                          "length": 15
+                        },
+                        {
+                          "name": "ACCOUNT",
+                          "templateType": "int64"
+                        },
+                        {
+                          "name": "LOCAL_AMOUNT",
+                          "templateType": "decimal",
+                          "precision": 38,
+                          "scale": 19
+                        },
+                        {
+                          "name": "CURRENCY",
+                          "templateType": "string",
+                          "length": 5000
+                        },
+                        {
+                          "name": "TARGET_CURRENCY",
+                          "templateType": "string",
+                          "length": 5000
+                        },
+                        {
+                          "name": "RATE",
+                          "templateType": "decimal",
+                          "precision": 38,
+                          "scale": 19
+                        },
+                        {
+                          "name": "VALID_FROM",
+                          "templateType": "date"
+                        },
+                        {
+                          "name": "Amount_USD",
+                          "templateType": "decimal",
+                          "length": 10,
+                          "precision": 38,
+                          "scale": 19
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "inports": [
+                {
+                  "name": "inTable",
+                  "type": "table",
+                  "vtype-ID": "$INLINE.sandboxpythonoperator1_outTable"
+                }
+              ]
+            }
+          },
+          "sandboxpythonoperator1": {
+            "component": "com.sap.dataflow.sandboxPythonOperator",
+            "metadata": {
+              "label": "Script 1",
+              "x": 367.9999990463257,
+              "y": 62,
+              "height": 60,
+              "width": 120,
+              "config": {
+                "script": "def transform(df):\n    \"\"\"\n    This function body should contain all the desired transformations on incoming DataFrame. Permitted builtin functions\n    as well as permitted NumPy and Pandas objects and functions are available inside this function.\n    Permitted NumPy and Pandas objects and functions can be used with aliases 'np' and 'pd' respectively.\n    This function executes in a sandbox mode. Please refer the documentation for permitted objects and functions. Using\n    any restricted functions or objects would cause an internal exception and result in a pipeline failure.\n    Any code outside this function body will not be executed and inclusion of such code is discouraged.\n    :param data: Pandas DataFrame\n    :return: Pandas DataFrame\n    \"\"\"\n    #####################################################\n    # Provide the function body for data transformation #\n    \n    #Replace missing FX rates with 1.0 (or any business default)\n    \n    #df[\"RATE\"] = df[\"RATE\"].fillna(1.0)\n    \n    #Handle missing rates\n    #df[\"Amount_USD\"].fillna(0, inplace = True)\n    \n    #ensure VALID_FROM is treated as date from FX Rates Table\n    df[\"VALID_FROM\"] = pd.to_datetime(df[\"VALID_FROM\"], errors = \"coerce\")\n    \n    #ensure FISCAL_PERIOD is proper period start (YYYY-MM)\n    df[\"FISCAL_PERIOD\"] = pd.to_datetime(df[\"FISCAL_PERIOD\"], format =\"%Y-%m\", errors = \"coerce\")\n    \n    #sort so we can forward fill properly by currency \n    df = df.sort_values(by = [\"CURRENCY\", \"VALID_FROM\"])\n    \n    # Forward fill rates per currency \n    df[\"RATE\"] = df.groupby(\"CURRENCY\")[\"RATE\"].ffill()\n    \n    #if still missing (e.g. very first row ), fall back to 1.0\n    df[\"RATE\"] = df[\"RATE\"].fillna(1.0)\n    \n    \n    # Calculate USD Amount \n    df[\"Amount_USD\"] = df[\"LOCAL_AMOUNT\"] * df[\"RATE\"]\n    \n    \n    \n    #####################################################\n    return df\n\n\n"
+              },
+              "inports": [
+                {
+                  "name": "inTable",
+                  "type": "table",
+                  "vtype-ID": "$INLINE.join1_outTable"
+                }
+              ],
+              "outports": [
+                {
+                  "name": "outTable",
+                  "type": "table",
+                  "vtype-ID": "$INLINE.sandboxpythonoperator1_outTable"
+                }
+              ]
+            }
+          }
+        },
+        "groups": [],
+        "connections": [
+          {
+            "metadata": {
+              "points": "132.5,42 164.99999952316284,42 164.99999952316284,83 194.49999904632568,83"
+            },
+            "src": {
+              "port": "outTable",
+              "process": "source1"
+            },
+            "tgt": {
+              "port": "inTable1",
+              "process": "join1"
+            }
+          },
+          {
+            "metadata": {
+              "points": "132.5,142 164.99999952316284,142 164.99999952316284,101 194.49999904632568,101"
+            },
+            "src": {
+              "port": "outTable",
+              "process": "source2"
+            },
+            "tgt": {
+              "port": "inTable2",
+              "process": "join1"
+            }
+          },
+          {
+            "metadata": {
+              "points": "317.9999990463257,92 364.4999990463257,92"
+            },
+            "src": {
+              "port": "outTable",
+              "process": "join1"
+            },
+            "tgt": {
+              "port": "inTable",
+              "process": "sandboxpythonoperator1"
+            }
+          },
+          {
+            "metadata": {
+              "points": "487.9999990463257,92 534.4999990463257,92"
+            },
+            "src": {
+              "port": "outTable",
+              "process": "sandboxpythonoperator1"
+            },
+            "tgt": {
+              "port": "inTable",
+              "process": "producer1"
+            }
+          }
+        ],
+        "inports": {},
+        "outports": {},
+        "vTypes": {
+          "scalar": {
+            "string_15": {
+              "name": "string_15",
+              "description": "String(15)",
+              "vflow.type": "scalar",
+              "template": "string",
+              "value.length": 15
+            },
+            "decimal_38_19": {
+              "name": "decimal_38_19",
+              "description": "Decimal(38,19)",
+              "vflow.type": "scalar",
+              "template": "decimal",
+              "value.precision": 38,
+              "value.scale": 19
+            },
+            "string_5000": {
+              "name": "string_5000",
+              "description": "String(5000)",
+              "vflow.type": "scalar",
+              "template": "string",
+              "value.length": 5000
+            }
+          },
+          "structure": {},
+          "table": {
+            "source1_outTable": {
+              "name": "source1_outTable",
+              "vflow.type": "table",
+              "rows": {
+                "components": [
+                  {
+                    "COMPANY_CODE": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "com.sap.core.int64"
+                    }
+                  },
+                  {
+                    "FISCAL_PERIOD": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.string_15"
+                    }
+                  },
+                  {
+                    "ACCOUNT": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "com.sap.core.int64"
+                    }
+                  },
+                  {
+                    "LOCAL_AMOUNT": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.decimal_38_19"
+                    }
+                  },
+                  {
+                    "CURRENCY": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.string_5000"
+                    }
+                  }
+                ]
+              }
+            },
+            "source2_outTable": {
+              "name": "source2_outTable",
+              "vflow.type": "table",
+              "rows": {
+                "components": [
+                  {
+                    "CURRENCY": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.string_5000"
+                    }
+                  },
+                  {
+                    "TARGET_CURRENCY": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.string_5000"
+                    }
+                  },
+                  {
+                    "RATE": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.decimal_38_19"
+                    }
+                  },
+                  {
+                    "VALID_FROM": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "com.sap.core.date"
+                    }
+                  }
+                ]
+              }
+            },
+            "join1_outTable": {
+              "name": "join1_outTable",
+              "vflow.type": "table",
+              "rows": {
+                "components": [
+                  {
+                    "COMPANY_CODE": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "com.sap.core.int64"
+                    }
+                  },
+                  {
+                    "FISCAL_PERIOD": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.string_15"
+                    }
+                  },
+                  {
+                    "ACCOUNT": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "com.sap.core.int64"
+                    }
+                  },
+                  {
+                    "LOCAL_AMOUNT": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.decimal_38_19"
+                    }
+                  },
+                  {
+                    "CURRENCY": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.string_5000"
+                    }
+                  },
+                  {
+                    "TARGET_CURRENCY": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.string_5000"
+                    }
+                  },
+                  {
+                    "RATE": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.decimal_38_19"
+                    }
+                  },
+                  {
+                    "VALID_FROM": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "com.sap.core.date"
+                    }
+                  }
+                ]
+              }
+            },
+            "sandboxpythonoperator1_outTable": {
+              "name": "sandboxpythonoperator1_outTable",
+              "vflow.type": "table",
+              "rows": {
+                "components": [
+                  {
+                    "COMPANY_CODE": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "com.sap.core.int64"
+                    }
+                  },
+                  {
+                    "FISCAL_PERIOD": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.string_15"
+                    }
+                  },
+                  {
+                    "ACCOUNT": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "com.sap.core.int64"
+                    }
+                  },
+                  {
+                    "LOCAL_AMOUNT": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.decimal_38_19"
+                    }
+                  },
+                  {
+                    "CURRENCY": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.string_5000"
+                    }
+                  },
+                  {
+                    "TARGET_CURRENCY": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.string_5000"
+                    }
+                  },
+                  {
+                    "RATE": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.decimal_38_19"
+                    }
+                  },
+                  {
+                    "VALID_FROM": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "com.sap.core.date"
+                    }
+                  },
+                  {
+                    "Amount_USD": {
+                      "vflow.type": "scalar",
+                      "vtype-ID": "$INLINE.decimal_38_19"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "sources": {
+        "actuals001": {
+          "elements": {
+            "COMPANY_CODE": {},
+            "FISCAL_PERIOD": {},
+            "ACCOUNT": {},
+            "LOCAL_AMOUNT": {},
+            "CURRENCY": {}
+          }
+        },
+        "fx_rates001": {
+          "elements": {
+            "CURRENCY": {},
+            "TARGET_CURRENCY": {},
+            "RATE": {},
+            "VALID_FROM": {}
+          }
+        }
+      },
+      "targets": {
+        "actuals_USD": {
+          "elements": {
+            "COMPANY_CODE": {},
+            "FISCAL_PERIOD": {},
+            "ACCOUNT": {},
+            "LOCAL_AMOUNT": {},
+            "CURRENCY": {},
+            "TARGET_CURRENCY": {},
+            "RATE": {},
+            "VALID_FROM": {},
+            "Amount_USD": {}
+          }
+        }
+      },
+      "connections": {}
+    }
+  },
+  "$version": "1.0"
+}

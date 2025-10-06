@@ -1,0 +1,46 @@
+def transform(df):
+    """
+    This function body should contain all the desired transformations on incoming DataFrame. Permitted builtin functions
+    as well as permitted NumPy and Pandas objects and functions are available inside this function.
+    Permitted NumPy and Pandas objects and functions can be used with aliases 'np' and 'pd' respectively.
+    This function executes in a sandbox mode. Please refer the documentation for permitted objects and functions. Using
+    any restricted functions or objects would cause an internal exception and result in a pipeline failure.
+    Any code outside this function body will not be executed and inclusion of such code is discouraged.
+    :param data: Pandas DataFrame
+    :return: Pandas DataFrame
+    """
+    #####################################################
+    # Provide the function body for data transformation #
+    
+    #Replace missing FX rates with 1.0 (or any business default)
+    
+    #df["RATE"] = df["RATE"].fillna(1.0)
+    
+    #Handle missing rates
+    #df["Amount_USD"].fillna(0, inplace = True)
+    
+    #ensure VALID_FROM is treated as date from FX Rates Table
+    df["VALID_FROM"] = pd.to_datetime(df["VALID_FROM"], errors = "coerce")
+    
+    #ensure FISCAL_PERIOD is proper period start (YYYY-MM)
+    df["FISCAL_PERIOD"] = pd.to_datetime(df["FISCAL_PERIOD"], format ="%Y-%m", errors = "coerce")
+    
+    #sort so we can forward fill properly by currency 
+    df = df.sort_values(by = ["CURRENCY", "VALID_FROM"])
+    
+    # Forward fill rates per currency 
+    df["RATE"] = df.groupby("CURRENCY")["RATE"].ffill()
+    
+    #if still missing (e.g. very first row ), fall back to 1.0
+    df["RATE"] = df["RATE"].fillna(1.0)
+    
+    
+    # Calculate USD Amount 
+    df["Amount_USD"] = df["LOCAL_AMOUNT"] * df["RATE"]
+    
+    
+    
+    #####################################################
+    return df
+
+
